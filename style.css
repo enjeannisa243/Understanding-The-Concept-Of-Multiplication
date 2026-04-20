@@ -1,0 +1,1046 @@
+﻿/* ===================================================
+  style.css — TEMA: PASTEL NATURE PLAYFUL
+  =================================================== */
+
+:root {
+    /* PALET WARNA ALAM PASTEL */
+    --bg-utama: #F4F9F4;        /* Putih kehijauan sangat muda */
+    --bg-kartu: #FFFFFF;
+    
+    /* Warna Aksen Alam */
+    --hijau-sage: #7fd3b4;      /* Hijau lembut */
+    --hijau-tua: #55918c;       /* Hijau hutan soft */
+    --coklat-kayu: #daa26b;     /* Warna kayu muda */
+    --krem-pasir: #ebd292;      /* Warna pasir */
+    --biru-langit: #A0C4FF;     /* Biru langit pastel */
+    
+    /* Warna Teks */
+    --teks-judul: #5C8D89;
+    --teks-isi: #555555;
+    
+    /* Font */
+    --font-judul: 'Fredoka One', cursive;
+    --font-isi: 'Nunito', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-utama);
+    /* Pattern background halus */
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png'); 
+    font-family: var(--font-isi);
+    color: var(--teks-isi);
+    padding-top: 80px; /* Space untuk header fixed */
+    padding-bottom: 40px;
+    overflow-x: hidden;
+}
+
+/* ============================
+   TYPOGRAPHY & TITLE
+   ============================ */
+h1, h2, h3 {
+    font-family: var(--font-judul);
+    color: var(--teks-judul);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button {
+    font-family: var(--font-judul);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ============================
+   HEADER & NAVIGASI (FIXED)
+   ============================ */
+#mainHeader {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    height: 70px;
+    background: var(--bg-kartu);
+    border-bottom: 5px solid var(--hijau-sage);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    z-index: 1000;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-judul);
+    font-size: 1.2rem;
+    color: var(--hijau-tua);
+}
+
+#mainHeader nav {
+    display: flex;
+    gap: 10px;
+}
+
+#mainHeader nav a {
+    text-decoration: none;
+    color: var(--hijau-tua);
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: var(--krem-pasir);
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+#mainHeader nav a:hover {
+    background: var(--hijau-sage);
+    color: white;
+}
+
+.btn-setting {
+    background: transparent;
+    font-size: 1.5rem;
+}
+
+/* ============================
+   COVER PAGE (TENGAH LAYAR)
+   ============================ */
+.cover {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    background: linear-gradient(135deg, #72c1cc 0%, #c6ec99 100%);
+    z-index: 9999;
+    
+    /* KUNCI POSISI TENGAH */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.cover-content {
+    background: white;
+    padding: 40px;
+    border-radius: 40px;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    
+    border: 8px solid var(--hijau-sage);
+    box-shadow: 0 20px 0 rgba(82, 179, 143, 0.5); /* Efek 3D Tebal */
+    animation: bounceIn 0.8s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.mascot-img {
+    width: 120px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.title {
+    font-size: 2.5rem;
+    color: var(--hijau-tua);
+    margin-bottom: 10px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 0 var(--krem-pasir);
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.btn-start {
+    background: var(--coklat-kayu);
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border-radius: 50px;
+    width: 100%;
+    box-shadow: 0 8px 0 #e79c52;
+    margin-bottom: 10px;
+}
+
+.btn-start:hover {
+    background: #bb7c42;
+}
+
+.btn-start:active {
+    transform: translateY(8px);
+    box-shadow: none;
+}
+
+/* ============================
+   PAGE CONTAINER
+   ============================ */
+.page {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 30px;
+    border: 4px solid var(--krem-pasir);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ============================
+   MENU GRID (HOME)
+   ============================ */
+.menu-grid {
+    display: grid;
+    /* Grid otomatis menyesuaikan ukuran layar */
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    background: rgb(233, 143, 143);
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    border: 3px solid transparent;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    cursor: pointer;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+}
+
+/* Warna-warni Pastel untuk Kartu */
+.menu-card.color-1 { background: #FFEBEE; border-color: #e96f7b; } /* Merah Muda */
+.menu-card.color-2 { background: #E8F5E9; border-color: #85dd88; } /* Hijau Muda */
+.menu-card.color-3 { background: #FFF3E0; border-color: #f1b863; } /* Orange Muda */
+.menu-card.color-4 { background: #E3F2FD; border-color: #54a2e2; } /* Biru Muda */
+.menu-card.color-5 { background: #F3E5F5; border-color: #d086dd; } /* Ungu Muda */
+.menu-card.color-6 { background: #FFFDE7; border-color: #eee27b; } /* Kuning Muda */
+
+.menu-card:hover {
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.menu-card img {
+    width: 80px;  /* Ukuran Icon Konsisten */
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.menu-card h3 {
+    font-size: 1.1rem;
+    color: var(--teks-isi);
+}
+
+/* ============================
+   GAME & LEVEL BUTTONS
+   ============================ */
+.game-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.game-btn {
+    background: rgba(255, 255, 255, 0.733);
+    border: 3px solid var(--hijau-sage);
+    border-radius: 20px;
+    padding: 20px;
+    font-size: 1.2rem;
+    color: var(--hijau-tua);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 0 var(--hijau-sage);
+    text-align: left;
+}
+
+.game-btn .emoji {
+    font-size: 2rem;
+}
+
+.game-btn:hover {
+    background: var(--krem-pasir);
+}
+
+.level-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.lvl-btn {
+    padding: 15px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    color: white;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+}
+
+.lvl-btn.easy { background: #81C784; }
+.lvl-btn.medium { background: #FFB74D; }
+.lvl-btn.hard { background: #e94646; }
+
+/* ============================
+   GAMEPLAY AREA (MINI GAMES)
+   ============================ */
+#questionBox {
+    background: var(--biru-langit);
+    color: white;
+    font-family: var(--font-judul);
+    font-size: 3.5rem;
+    padding: 30px;
+    border-radius: 30px;
+    margin: 20px 0;
+    text-align: center;
+    border: 5px dashed white;
+    box-shadow: 0 10px 0 rgba(160, 196, 255, 0.5);
+}
+
+#answerBox {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.jawabanBtn, #answerBox button {
+    background: white;
+    border: 3px solid var(--coklat-kayu);
+    color: var(--coklat-kayu);
+    font-size: 1.5rem;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 5px 0 var(--coklat-kayu);
+    width: 100%;
+}
+
+.jawabanBtn:hover, #answerBox button:hover {
+    background: var(--krem-pasir);
+}
+
+.feedback-correct { 
+    background-color: #A5D6A7 !important; 
+    border-color: #2E7D32 !important;
+    color: #1B5E20 !important;
+}
+.feedback-wrong { 
+    background-color: #f7e43d !important; 
+    border-color: #C62828 !important;
+    color: #B71C1C !important;
+}
+
+/* ============================
+   LATIHAN SOAL (QUIZ) CAMPURAN
+   ============================ */
+#quizContainer {
+    text-align: center;
+}
+
+.soal-text {
+    font-size: 2rem;
+    color: var(--hijau-tua);
+    margin: 20px 0;
+}
+
+.soal-story {
+    font-size: 1.3rem;
+    color: var(--teks-isi);
+    margin: 20px 0;
+    line-height: 1.6;
+    background: #E0F7FA;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px dashed var(--biru-langit);
+}
+
+.soal-img {
+    max-width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin: 10px auto;
+    display: block;
+    animation: bounceIn 0.5s;
+}
+
+/* ============================
+   VIDEO RESPONSIF (16:9)
+   ============================ */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* Rasio 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 4px solid var(--hijau-sage);
+    background: #000;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+}
+
+/* ============================
+   KOMPONEN LAIN (Settings, dll)
+   ============================ */
+.setting-group {
+    background: #F5F5F5;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.btn-action {
+    background: var(--hijau-tua);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.btn-back {
+    background: #ff4736;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    margin-top: 20px;
+    box-shadow: 0 4px 0 #D32F2F;
+}
+
+/* Toggle Switch */
+.switch-control {
+    position: relative; width: 60px; height: 34px;
+}
+.switch-control input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s; border-radius: 34px;
+}
+.slider:before {
+    position: absolute; content: "";
+    height: 26px; width: 26px;
+    left: 4px; bottom: 4px;
+    background-color: white;
+    transition: .4s; border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--hijau-sage); }
+input:checked + .slider:before { transform: translateX(26px); }
+
+/* Skor Pojok Kanan */
+#scoreBox {
+    position: fixed;
+    top: 80px; right: 20px;
+    background: white;
+    border: 3px solid var(--hijau-sage);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: var(--hijau-tua);
+    box-shadow: 0 5px 0 rgba(0,0,0,0.1);
+    z-index: 900;
+}
+
+/* ============================
+   RESPONSIVE (HP)
+   ============================ */
+@media (max-width: 768px) {
+    body { padding-top: 70px; }
+    
+    #mainHeader { 
+        padding: 0 15px; 
+    }
+    
+    #mainHeader nav a {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+    }
+
+    .cover-content { 
+        padding: 30px 20px; 
+        max-width: 90%;
+    }
+    
+    .title { font-size: 2rem; }
+    .mascot-img { width: 100px; }
+    
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+    
+    .menu-card {
+        min-height: 140px;
+        padding: 15px;
+    }
+    
+    .menu-card img { width: 60px; height: 60px; }
+    .menu-card h3 { font-size: 0.9rem; }
+    
+    #questionBox { font-size: 2.5rem; padding: 20px; }
+    #answerBox button { font-size: 1.5rem; padding: 15px; }
+    
+    .soal-text { font-size: 1.8rem; }
+    .soal-story { font-size: 1rem; padding: 15px; }
+}
+
+/* ============================================================
+   AUTH PAGES
+   ============================================================ */
+.auth-page {
+    max-width: 440px !important;
+    margin: 40px auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.auth-header {
+    text-align: center;
+    background: linear-gradient(135deg, #72c1cc, #c6ec99);
+    padding: 28px 20px;
+    border-radius: 28px 28px 0 0;
+}
+
+.auth-mascot { font-size: 3rem; margin-bottom: 8px; }
+.auth-header h2 { font-size: 1.5rem; color: white; text-shadow: 1px 1px 0 rgba(0,0,0,0.15); margin-bottom: 4px; }
+.auth-header p  { color: rgba(255,255,255,0.9); font-size: 0.9rem; }
+
+#loginForm, #registerForm, #forgotForm {
+    background: white;
+    border-radius: 0 0 28px 28px;
+    padding: 26px 24px;
+    border: 4px solid var(--hijau-sage);
+    border-top: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.auth-field { margin-bottom: 13px; }
+.auth-field label { display: block; font-weight: 700; font-size: 0.82rem; color: var(--hijau-tua); margin-bottom: 5px; }
+.auth-field input {
+    width: 100%; padding: 11px 14px;
+    border: 2px solid #e0e0e0; border-radius: 14px;
+    font-size: 0.95rem; font-family: var(--font-isi);
+    transition: border-color 0.2s;
+}
+.auth-field input:focus { border-color: var(--hijau-sage); outline: none; }
+
+.pw-wrap { position: relative; display: flex; align-items: center; }
+.pw-wrap input { padding-right: 42px; }
+.pw-eye { position: absolute; right: 10px; background: none; border: none; font-size: 1rem; cursor: pointer; padding: 0; width: auto; }
+.pw-eye:hover { background: none; transform: scale(1.1); }
+
+.btn-auth-primary {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, var(--hijau-sage), var(--hijau-tua));
+    color: white; border: none; border-radius: 50px;
+    font-size: 1.05rem; font-family: var(--font-judul);
+    box-shadow: 0 5px 0 var(--hijau-tua);
+    margin-top: 8px; cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-auth-primary:active { transform: translateY(5px); box-shadow: none; }
+.btn-auth-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-links { text-align: center; margin-top: 14px; font-size: 0.85rem; color: #888; }
+.auth-links p { margin-bottom: 5px; }
+.link-text { color: var(--hijau-tua); font-weight: 700; cursor: pointer; }
+.link-text:hover { text-decoration: underline; }
+
+.auth-alert { padding: 9px 12px; border-radius: 10px; font-size: 0.8rem; margin-bottom: 12px; display: none; text-align: center; }
+.auth-alert-error   { background: #ffeaea; color: #c62828; border: 1px solid #ffcdd2; }
+.auth-alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+
+.step-badge {
+    display: block; background: #e8f5e9; color: var(--hijau-tua);
+    border: 1px solid var(--hijau-sage); border-radius: 8px;
+    padding: 5px 12px; font-size: 0.72rem; font-weight: 700;
+    text-align: center; margin-bottom: 14px;
+}
+
+/* ============================================================
+   GAME 2 — CERITA BERGAMBAR VISUAL
+   ============================================================ */
+.story-card-visual {
+    background: #E0F7FA;
+    border: 2px dashed var(--biru-langit);
+    border-radius: 20px;
+    padding: 18px;
+    margin: 12px 0;
+    text-align: center;
+}
+
+.story-text-box {
+    font-size: 1.05rem;
+    color: var(--teks-isi);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.story-emoji-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    border: 2px solid #b2ebf2;
+}
+
+.story-emoji-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.story-emoji-cell {
+    font-size: 1.8rem;
+    line-height: 1;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+}
+
+.story-count-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--hijau-tua);
+    margin-top: 10px;
+}
+
+/* ============================================================
+   QUIZ 30 SOAL
+   ============================================================ */
+.quiz-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+#quizProgress { font-size: 0.88rem; color: #888; font-weight: 600; }
+#quizScore    { font-weight: 700; color: var(--hijau-tua); }
+
+.quiz30-card {
+    background: white;
+    border-radius: 22px;
+    padding: 22px;
+    border: 3px solid var(--krem-pasir);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    animation: slideUp 0.3s ease;
+}
+
+.quiz30-num {
+    font-size: 0.72rem; font-weight: 700; color: #aaa;
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+}
+
+.quiz30-soal-angka {
+    font-size: 2.8rem;
+    font-family: var(--font-judul);
+    color: var(--hijau-tua);
+    text-align: center;
+    margin: 16px 0;
+}
+
+.quiz30-soal-cerita {
+    background: #E0F7FA;
+    border: 2px dashed var(--biru-langit);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 12px 0;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--teks-isi);
+}
+
+.quiz30-emoji-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 12px 0;
+    padding: 12px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+}
+
+.quiz30-emoji-row {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.quiz30-emoji-cell { font-size: 1.6rem; line-height: 1; }
+
+.quiz30-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.quiz30-opt-btn {
+    background: white;
+    border: 3px solid var(--coklat-kayu);
+    color: var(--coklat-kayu);
+    font-size: 1.4rem;
+    padding: 14px;
+    border-radius: 18px;
+    box-shadow: 0 4px 0 var(--coklat-kayu);
+    font-family: var(--font-judul);
+    cursor: pointer;
+    transition: 0.15s;
+    width: 100%;
+}
+
+.quiz30-opt-btn:hover { background: var(--krem-pasir); }
+.opt30-correct { background: #A5D6A7 !important; border-color: #2E7D32 !important; color: #1B5E20 !important; box-shadow: 0 4px 0 #2E7D32 !important; }
+.opt30-wrong   { background: #FFCDD2 !important; border-color: #C62828 !important; color: #B71C1C !important; box-shadow: 0 4px 0 #C62828 !important; }
+
+/* ============================================================
+   RESPONSIVE TAMBAHAN
+   ============================================================ */
+@media (max-width: 480px) {
+    .auth-page { margin: 12px auto !important; }
+    .quiz30-opts { grid-template-columns: 1fr 1fr; }
+    .quiz30-opt-btn { font-size: 1.2rem; padding: 12px; }
+    .story-emoji-cell { font-size: 1.4rem; }
+    .quiz30-emoji-cell { font-size: 1.2rem; }
+}
+
+@media (min-width: 768px) {
+    .auth-page { margin: 60px auto !important; }
+    .quiz30-opts { grid-template-columns: repeat(4, 1fr); }
+    .story-emoji-cell { font-size: 2rem; }
+    .quiz30-emoji-cell { font-size: 1.8rem; }
+}
+
+@media (min-width: 1024px) {
+    .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    .game-list-grid { grid-template-columns: repeat(2, 1fr); }
+    .quiz30-soal-angka { font-size: 3.5rem; }
+}
+
+/* ============================================================
+   AUTH PAGES — Daftar / Login / Lupa Password
+   ============================================================ */
+
+/* Wrapper auth — centered di tengah layar */
+.auth-page {
+    max-width: 440px !important;
+    margin: 40px auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Header kartu auth (gradien hijau) */
+.auth-header {
+    text-align: center;
+    background: linear-gradient(135deg, #72c1cc, #c6ec99);
+    padding: 28px 20px 24px;
+    border-radius: 28px 28px 0 0;
+}
+
+.auth-mascot {
+    font-size: 3rem;
+    margin-bottom: 8px;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.auth-header h2 {
+    font-size: 1.5rem;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-header p {
+    color: rgba(255,255,255,0.92);
+    font-size: 0.9rem;
+    font-family: var(--font-isi);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* Body form auth */
+#loginForm, #registerForm, #forgotForm {
+    background: white;
+    border-radius: 0 0 28px 28px;
+    padding: 26px 24px 28px;
+    border: 4px solid var(--hijau-sage);
+    border-top: none;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+/* Field input auth */
+.auth-field {
+    margin-bottom: 14px;
+}
+
+.auth-field label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--hijau-tua);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-family: var(--font-isi);
+    color: var(--teks-isi);
+    background: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.auth-field input:focus {
+    border-color: var(--hijau-sage);
+    box-shadow: 0 0 0 3px rgba(127, 211, 180, 0.2);
+    background: white;
+}
+
+/* Password wrapper dengan tombol mata */
+.pw-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.pw-wrap input {
+    padding-right: 44px;
+}
+
+.pw-eye {
+    position: absolute;
+    right: 12px;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0;
+    width: auto;
+    color: #aaa;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    min-height: unset !important;
+    transform: none !important;
+}
+
+.pw-eye:hover {
+    opacity: 1;
+    background: none !important;
+    box-shadow: none !important;
+    transform: scale(1.1) !important;
+}
+
+/* Tombol utama auth */
+.btn-auth-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--hijau-sage), var(--hijau-tua));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-family: var(--font-judul);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 0 var(--hijau-tua);
+    margin-top: 10px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    text-transform: uppercase;
+}
+
+.btn-auth-primary:hover {
+    background: linear-gradient(135deg, #6bc9a3, #4a7f7b);
+}
+
+.btn-auth-primary:active {
+    transform: translateY(6px);
+    box-shadow: none;
+}
+
+.btn-auth-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 6px 0 var(--hijau-tua);
+}
+
+/* Link teks auth */
+.auth-links {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: #888;
+    font-family: var(--font-isi);
+}
+
+.auth-links p {
+    margin-bottom: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--font-isi);
+    color: #888;
+}
+
+.link-text {
+    color: var(--hijau-tua);
+    font-weight: 700;
+    cursor: pointer;
+    transition: text-shadow 0.2s;
+}
+
+.link-text:hover {
+    text-shadow: 0 0 8px rgba(85, 145, 140, 0.4);
+    text-decoration: underline;
+}
+
+/* Alert error / success */
+.auth-alert {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    margin-bottom: 14px;
+    display: none;
+    text-align: center;
+    font-family: var(--font-isi);
+    line-height: 1.4;
+}
+
+.auth-alert-error {
+    background: #ffeaea;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.auth-alert-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+/* Badge langkah lupa password */
+.step-badge {
+    display: block;
+    background: #e8f5e9;
+    color: var(--hijau-tua);
+    border: 1px solid var(--hijau-sage);
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+    font-family: var(--font-isi);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* ============================================================
+   RESPONSIVE AUTH
+   ============================================================ */
+@media (max-width: 480px) {
+    .auth-page {
+        margin: 16px auto !important;
+    }
+    .auth-header {
+        padding: 22px 16px 18px;
+    }
+    .auth-header h2 {
+        font-size: 1.3rem;
+    }
+    #loginForm, #registerForm, #forgotForm {
+        padding: 20px 18px 22px;
+    }
+}
+
+@media (min-width: 768px) {
+    .auth-page {
+        margin: 60px auto !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-page {
+        margin: 80px auto !important;
+    }
+}
